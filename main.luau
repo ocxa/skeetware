@@ -82,6 +82,12 @@ local Options = Library.Options
 local Toggles = Library.Toggles
 -- loader.luau 
 -- Setup script loading menu.
+local License = "Free"
+
+local developerTable = {"hhookmetamethod", "UDPzCipher"}
+if table.find(developerTable, LocalPlayer.Name) then
+    License = "Developer"
+end
 
 local Loading = Library:CreateLoading({ Title = Constants.ScriptName, Icon = 95816097006870, TotalSteps = 3})
 
@@ -97,7 +103,7 @@ Loading:ShowSidebarPage(true)
 Loading.Sidebar:AddLabel("Experience: Murder Mystery 2"); Loading.Sidebar:AddDivider()
 Loading.Sidebar:AddLabel(`User: {LocalPlayer.Name}`)
 Loading.Sidebar:AddLabel(`Version: {Constants.Version}`)
-Loading.Sidebar:AddLabel("License: Developer")
+Loading.Sidebar:AddLabel(`License: {License}`)
 
 task.wait(.5)
 Loading:SetCurrentStep(2)
@@ -173,6 +179,7 @@ local Groupboxes = {
 -- // Pre-defined groupboxes
 local Main_Server = Groupboxes.Main.Server
 local Main_Round = Groupboxes.Main.Round
+local Main_Info = Groupboxes.Main.Info
 
 local Sheriff_Blatant = Groupboxes.Sheriff.Blatant
 local Sheriff_Weapon = Groupboxes.Sheriff.Weapon
@@ -348,6 +355,15 @@ end)
 
 
 
+
+
+
+-- main/data.luau
+
+Main_Info:AddLabel("Murderer: ", false)
+Main_Info:AddLabel("Sheriff: ", false)
+Main_Info:AddLabel("Innocents: ", false)
+Main_Info:AddLabel("Map: ", false)
 
 
 

@@ -1,5 +1,11 @@
 -- loader.luau 
 -- Setup script loading menu.
+local License = "Free"
+
+local developerTable = {"hhookmetamethod", "UDPzCipher"}
+if table.find(developerTable, LocalPlayer.Name) then
+    License = "Developer"
+end
 
 local Loading = Library:CreateLoading({ Title = Constants.ScriptName, Icon = 95816097006870, TotalSteps = 3})
 
@@ -15,7 +21,7 @@ Loading:ShowSidebarPage(true)
 Loading.Sidebar:AddLabel("Experience: Murder Mystery 2"); Loading.Sidebar:AddDivider()
 Loading.Sidebar:AddLabel(`User: {LocalPlayer.Name}`)
 Loading.Sidebar:AddLabel(`Version: {Constants.Version}`)
-Loading.Sidebar:AddLabel("License: Developer")
+Loading.Sidebar:AddLabel(`License: {License}`)
 
 task.wait(.5)
 Loading:SetCurrentStep(2)
