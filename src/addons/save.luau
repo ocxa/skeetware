@@ -7,7 +7,7 @@ SaveManager:IgnoreThemeSettings()
 SaveManager:SetIgnoreIndexes({ "Voidspam" })
 
 -- Map out folder structure
-SaveManager:SetFolder(".atmosphere/murder-mystery-2")
+SaveManager:SetFolder(".skeet/murder-mystery-2")
 
 -- Builds our config menu on the right side of our tab
 SaveManager:BuildConfigSection(Tabs["UI Settings"])
